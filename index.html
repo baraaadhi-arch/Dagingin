@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff">
+  <meta name="description" content="Belanja daging sapi, ayam, dan kambing segar berkualitas di Dagingin.">
+  <title>Dagingin — Daging Segar, Pilihan Keluarga</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Dagingin, beranda">Dagingin</a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#produk">Produk</a>
+    </nav>
+    <a class="cart-button" href="keranjang.html" aria-label="Buka halaman keranjang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+      <span>Keranjang</span><span class="cart-count" id="cart-count">0</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-content">
+        <span class="eyebrow">TOKO DAGING SEGAR</span>
+        <h1>Daging segar untuk<br>menu sehari-hari.</h1>
+        <p>Pilih daging sapi, ayam, atau kambing sesuai kebutuhan masak di rumah.</p>
+        <a class="primary-button" href="#produk">Lihat produk</a>
+      </div>
+      <div class="hero-image" role="img" aria-label="Potongan daging berkualitas siap dimasak">
+      </div>
+    </section>
+
+    <section class="products-section" id="produk">
+      <div class="section-heading">
+        <div><h2>Produk kami</h2><p>Pilih potongan yang kamu butuhkan.</p></div>
+      </div>
+      <div class="product-tools">
+        <div class="filters" role="group" aria-label="Filter kategori produk">
+          <button class="filter-button active" data-category="Semua" type="button">Semua</button>
+          <button class="filter-button" data-category="Sapi" type="button">Daging sapi</button>
+          <button class="filter-button" data-category="Ayam" type="button">Daging ayam</button>
+          <button class="filter-button" data-category="Kambing" type="button">Daging kambing</button>
+        </div>
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          <input id="product-search" type="search" placeholder="Cari daging..." aria-label="Cari produk">
+        </label>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <p class="empty-state" id="empty-state" hidden>Produk tidak ditemukan. Coba kata kunci lain.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#beranda">Dagingin</a>
+    <span class="copyright">© 2026 Dagingin</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

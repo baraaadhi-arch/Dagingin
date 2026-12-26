@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff">
+  <title>Keranjang & Pembayaran — Dagingin</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Dagingin, beranda">Dagingin</a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a href="index.html#beranda">Beranda</a>
+      <a href="index.html#produk">Produk</a>
+    </nav>
+    <a class="cart-button" href="keranjang.html" aria-label="Halaman keranjang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+      <span>Keranjang</span><span class="cart-count" id="cart-count">0</span>
+    </a>
+  </header>
+
+  <main class="cart-page">
+    <a class="text-link back-to-shop" href="index.html#produk">← Lanjut belanja</a>
+    <div class="cart-page-heading">
+      <span class="eyebrow">PILIHANMU</span>
+      <h1>Keranjang <em>belanja</em></h1>
+      <p>Periksa pesanan dan pilih metode pembayaran.</p>
+    </div>
+
+    <div class="cart-empty-page" id="cart-empty" hidden>
+      <span class="empty-cart-icon" aria-hidden="true">♡</span>
+      <h2>Keranjangmu masih kosong</h2>
+      <p>Yuk, pilih daging segar untuk menu spesialmu.</p>
+      <p class="available-payment-methods">Pembayaran tersedia: transfer bank, Virtual Account, QRIS, e-wallet, kartu debit/kredit, dan COD.</p>
+      <a class="primary-button" href="index.html#produk">Lihat produk <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="cart-layout" id="cart-layout">
+      <section class="cart-list-section" aria-labelledby="items-title">
+        <h2 id="items-title">Produk pesanan <span id="item-count"></span></h2>
+        <div class="cart-list" id="cart-items"></div>
+        <a class="text-link continue-shopping" href="index.html#produk">← Tambah produk lainnya</a>
+      </section>
+
+      <form class="order-summary" id="checkout-form">
+        <h2>Ringkasan pesanan</h2>
+        <div class="summary-row"><span>Subtotal</span><strong id="cart-subtotal">Rp0</strong></div>
+        <div class="summary-row"><span>Pengiriman</span><span class="shipping-note">Dihitung saat konfirmasi</span></div>
+        <div class="summary-total"><span>Total sementara</span><strong id="cart-total">Rp0</strong></div>
+
+        <fieldset class="payment-options">
+          <legend>Metode pembayaran</legend>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="Transfer bank" checked>
+            <span class="payment-icon" aria-hidden="true">▤</span>
+            <span><strong>Transfer bank</strong><small>BCA, Mandiri, BRI</small></span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="Virtual Account">
+            <span class="payment-icon" aria-hidden="true">▤</span>
+            <span><strong>Virtual Account</strong><small>BCA, Mandiri, BNI</small></span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="QRIS">
+            <span class="payment-icon payment-qris" aria-hidden="true">▦</span>
+            <span><strong>QRIS</strong><small>Pindai kode QR untuk membayar</small></span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="E-wallet">
+            <span class="payment-icon" aria-hidden="true">▣</span>
+            <span><strong>E-wallet</strong><small>GoPay, OVO, atau DANA</small></span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="Kartu debit/kredit">
+            <span class="payment-icon" aria-hidden="true">▭</span>
+            <span><strong>Kartu debit/kredit</strong><small>Visa atau Mastercard</small></span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment" value="Bayar di tempat (COD)">
+            <span class="payment-icon" aria-hidden="true">⌂</span>
+            <span><strong>Bayar di tempat (COD)</strong><small>Bayar saat pesanan diterima</small></span>
+          </label>
+        </fieldset>
+
+        <button class="checkout-button" type="submit">Konfirmasi pilihan <span aria-hidden="true">→</span></button>
+        <p class="payment-disclaimer">Demo pilihan pembayaran. Transaksi belum diproses secara online.</p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="index.html">Dagingin</a>
+    <span class="copyright">© 2026 Dagingin</span>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
